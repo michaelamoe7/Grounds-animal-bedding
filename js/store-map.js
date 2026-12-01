@@ -4,7 +4,16 @@
   if (!el || !window.L || !window.GROUNDS_STORES) return;
 
   var stores = window.GROUNDS_STORES;
-  var map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25 });
+  // On touch screens a one-finger swipe should scroll the page, not drag the map,
+  // so the map stays still until the visitor taps it.
+  var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  var map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, dragging: !touch, tap: false });
+  if (touch) {
+    var hint = document.createElement('button');
+    hint.type = 'button'; hint.className = 'map-hint'; hint.innerHTML = '<span>Tap to explore the map</span>';
+    el.parentNode.appendChild(hint);
+    hint.addEventListener('click', function () { map.dragging.enable(); hint.remove(); });
+  }
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
