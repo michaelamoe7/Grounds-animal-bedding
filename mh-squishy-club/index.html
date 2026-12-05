@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M&amp;H Squishy Club</title>
+<meta name="description" content="Boutique and specialty squishies, with a limited new collection dropped the first Friday of every month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playful boutique toy shop, sweet but tidy
+   IDEA the limited-run blind box and the bakery case: each monthly drop is a box of numbered treats
+   PICTURE an open drop box overflowing with soft, shaded squishy characters you can tap to squish
+   COLOUR bubblegum pink ground, mint support, butter-yellow accent, deep plum ink
+   TYPE Fredoka (rounded, squishy lettering) + Nunito
+   LAYOUT laptop: copy and countdown left, big box scene right in a full-width pink band; phone: title, scene, countdown, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf6,#1d0f1a);
+--ink:light-dark(#3a1630,#fbe9f2);
+--soft:light-dark(#7a5670,#cfaec2);
+--pink:#ff5fa2;--pinkd:light-dark(#ff5fa2,#c23d7b);
+--pinkbg:light-dark(#ffd3e4,#3b1630);
+--mint:light-dark(#bff0df,#173a33);--mintx:light-dark(#0f6b55,#8fe6cc);
+--sun:#ffd34d;
+--card:light-dark(#ffffff,#2a1626);
+--line:light-dark(#f1d9e5,#4a2a42);
+--shadow:light-dark(rgba(58,22,48,.10),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:600}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:800;text-decoration:none;background:var(--ink);color:var(--bg);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.sun{background:var(--sun);color:#3a1630}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--pinkbg) 92%,transparent);backdrop-filter:blur(8px);padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fredoka;font-weight:700;font-size:22px;text-decoration:none;margin-right:auto}
+.logo svg{width:40px;height:40px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:800;padding:10px 12px;border-radius:999px}
+.links a:hover{background:var(--card)}
+.cartbtn{position:relative;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:800}
+.cartbtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:6px;border-radius:99px;background:var(--pink);color:#fff;font-size:13px}
+/* hero */
+.hero{background:var(--pinkbg);padding-top:clamp(24px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero-copy{padding-bottom:clamp(32px,5vw,72px);display:grid;gap:22px}
+.lede{font-size:18px;max-width:34em;color:var(--soft)}
+.count{display:grid;gap:10px;background:var(--card);border-radius:24px;padding:18px 20px;box-shadow:0 10px 30px var(--shadow)}
+.count p{font-weight:800}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.clock div{background:var(--pinkbg);border-radius:16px;padding:8px 4px;text-align:center}
+.clock b{display:block;font-family:Fredoka;font-size:clamp(26px,3vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:var(--soft)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.scene{position:relative;aspect-ratio:600/495;align-self:end}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tapnote{position:absolute;right:4%;top:2%;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;box-shadow:0 6px 18px var(--shadow)}
+/* squish motion */
+.sq{transform-box:fill-box;transform-origin:50% 92%;cursor:pointer}
+.sq.go{animation:squish 1.6s cubic-bezier(.2,.8,.2,1)}
+@keyframes squish{0%{transform:scale(1,1)}12%{transform:scale(1.18,.72)}100%{transform:scale(1,1)}}
+@media(prefers-reduced-motion:reduce){.sq.go{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+/* drop */
+.drop{background:var(--mint)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head p{max-width:36em;color:var(--soft);margin-top:10px}
+.pill{display:inline-block;background:var(--card);color:var(--mintx);font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border-radius:28px;padding:14px 14px 18px;display:grid;gap:10px;box-shadow:0 8px 24px var(--shadow);position:relative}
+.art{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;overflow:hidden}
+.art svg{width:86%;height:86%;overflow:visible}
+.card h3{font-size:19px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-family:Fredoka;font-weight:600;font-size:22px;white-space:nowrap}
+.tag{font-size:14px;color:var(--soft)}
+.stock{display:grid;gap:4px;font-size:13px;font-weight:800}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:9px}
+.rate{display:flex;gap:14px;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.dots{letter-spacing:2px;color:var(--pink)}
+.badge{position:absolute;top:22px;left:22px;background:var(--sun);color:#3a1630;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.badge.out{background:var(--ink);color:var(--bg)}
+.add{min-height:44px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:800}
+.add[disabled]{background:var(--line);color:var(--soft);cursor:not-allowed}
+/* shop */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+/* how + club */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.step{background:var(--card);border-radius:28px;padding:22px;display:grid;gap:10px;align-content:start;box-shadow:0 8px 24px var(--shadow)}
+.step svg{width:72px;height:72px}
+.step p{color:var(--soft)}
+.club{background:var(--pinkd);color:#fff}
+.club .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.club ul{margin:18px 0 24px;padding:0;list-style:none;display:grid;gap:10px;font-size:17px}
+.club li{padding-left:34px;position:relative}
+.club li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--sun)}
+.box{background:#fff;color:#3a1630;border-radius:32px;padding:26px;display:grid;gap:14px;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.box .big{font-family:Fredoka;font-size:52px;font-weight:700;line-height:1}
+.box .big small{font-size:18px;font-weight:600}
+.boxart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.boxart div{aspect-ratio:1;background:#ffeef5;border-radius:18px;display:grid;place-items:center}
+.boxart svg{width:80%;height:80%}
+.club .lede{color:#ffe6f0}
+/* about/faq */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p{font-size:17px;margin-top:16px;max-width:36em}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.vals div{background:var(--pinkbg);border-radius:20px;padding:16px}
+.vals b{display:block;font-family:Fredoka;font-size:18px}
+.vals span{font-size:14px;color:var(--soft)}
+details{border-bottom:2px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:800;font-size:17px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-family:Fredoka;font-size:24px;line-height:1;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding-bottom:12px}
+/* signup + footer */
+.alerts{background:var(--sun);color:#3a1630;text-align:left}
+.alerts .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.alerts p{margin-top:10px;font-size:17px}
+form.sign{display:flex;gap:10px;flex-wrap:wrap}
+form.sign input{flex:1 1 220px;min-height:52px;border-radius:999px;border:2px solid #3a1630;padding:0 20px;font:16px Nunito,sans-serif;background:#fff;color:#3a1630}
+form.sign .btn{background:#3a1630;color:#fff;min-height:52px}
+.msg{font-weight:800;margin-top:10px;min-height:1.6em}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
+footer h3{font-size:17px;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none;opacity:.85}
+footer a:hover{opacity:1;text-decoration:underline}
+.fine{max-width:1240px;margin:28px auto 0;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);font-size:13px;opacity:.75;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* cart drawer */
+.veil{position:fixed;inset:0;background:rgba(29,15,26,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .25s;display:grid;grid-template-rows:auto auto 1fr auto}
+.open .veil{opacity:1;pointer-events:auto}
+.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:2px solid var(--line)}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--pinkbg);font-size:22px;font-weight:800}
+.ship{padding:14px 20px;font-size:14px;font-weight:800;display:grid;gap:6px}
+.lines{overflow:auto;padding:0 20px;display:grid;align-content:start;gap:12px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:8px}
+.line .th{width:64px;height:64px;border-radius:14px;display:grid;place-items:center}
+.line .th svg{width:80%;height:80%}
+.line b{display:block;font-size:15px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-weight:800}
+.empty{text-align:center;color:var(--soft);padding:40px 10px}
+.df{padding:18px 20px;border-top:2px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font-family:Fredoka;font-size:22px;font-weight:600}
+.df small{color:var(--soft);font-size:13px}
+@media(max-width:900px){
+.hero .wrap,.club .wrap,.alerts .wrap,.two{grid-template-columns:minmax(0,1fr)}
+.scene{order:-1;max-width:620px;width:100%;justify-self:center}
+.how{grid-template-columns:minmax(0,1fr)}
+.step{grid-template-columns:72px minmax(0,1fr);align-items:center}
+.step p{grid-column:2}
+footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.links{display:none}
+.hero-copy{padding-bottom:36px}
+.vals{grid-template-columns:minmax(0,1fr)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border-radius:22px;padding:10px 10px 14px}
+.card h3{font-size:16px}
+.price{font-size:18px}
+.rate{display:none}
+.badge{top:16px;left:16px}
+footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 200 200" aria-hidden="true" id="logo-art"></svg>M&amp;H Squishy Club</a>
+    <div class="links"><a href="#drop">This month's drop</a><a href="#shop">Shop</a><a href="#club">Club box</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
+    <button class="cartbtn" id="open-cart" aria-label="Open cart">Cart<b id="cart-count">0</b></button>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Boutique squishies, dropped fresh every month.</h1>
+      <p class="lede">Hand-picked, slow-rising, ridiculously soft. A new limited collection lands the first Friday of every month, and once a drop sells out, it's gone.</p>
+      <div class="count" aria-live="polite">
+        <p id="next-label">Next drop</p>
+        <div class="clock">
+          <div><b id="c-d">00</b><span>days</span></div>
+          <div><b id="c-h">00</b><span>hours</span></div>
+          <div><b id="c-m">00</b><span>mins</span></div>
+          <div><b id="c-s">00</b><span>secs</span></div>
+        </div>
+      </div>
+      <div class="ctas"><a class="btn" href="#drop">Shop the December drop</a><a class="btn alt" href="#alerts">Get drop alerts</a></div>
+    </div>
+    <div class="scene">
+      <svg id="scene" viewBox="0 40 600 495" role="img" aria-label="An open pink drop box overflowing with squishy characters"></svg>
+      <span class="tapnote">Tap to squish</span>
+    </div>
+  </div>
+</header>
+
+<section class="band drop" id="drop">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="pill" id="drop-pill">Live now</span><h2 style="margin-top:12px">December drop: Winter Bakery</h2><p>Six cozy bakery squishies, each made in a numbered small batch. Scented, slow-rising and wrapped for gifting. When the counter hits zero, that's the last of them.</p></div>
+    </div>
+    <div class="grid" id="drop-grid"></div>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>The always-soft shop</h2><p>Fan favorites from past drops that earned a permanent spot, plus restocks of the ones you kept asking about.</p></div>
+      <div class="chips" role="group" aria-label="Filter products" id="chips"></div>
+    </div>
+    <div class="grid" id="shop-grid"></div>
+    <p class="note">Products, prices and stock counts on this page are sample content.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>How a drop works</h2>
+    <div class="how">
+      <div class="step"><svg viewBox="0 0 200 200" id="how1" aria-hidden="true"></svg><h3>We hunt them down</h3><p>All month we test-squish samples for softness, slow rise, scent and paint quality. Only the best make the box.</p></div>
+      <div class="step"><svg viewBox="0 0 200 200" id="how2" aria-hidden="true"></svg><h3>First Friday, 6pm ET</h3><p>The new collection goes live. Club members get in 24 hours early, and alert subscribers get a heads-up text or email.</p></div>
+      <div class="step"><svg viewBox="0 0 200 200" id="how3" aria-hidden="true"></svg><h3>Gone when it's gone</h3><p>Every drop is a small numbered batch. Some favorites come back to the shop later, most don't.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band club" id="club">
+  <div class="wrap">
+    <div>
+      <h2>Join the Squishy Club box</h2>
+      <p class="lede" style="margin-top:14px">A surprise box of three squishies at your door every month, including one club-only exclusive you can't buy anywhere else.</p>
+      <ul><li>3 squishies a month, one of them club-exclusive</li><li>24-hour early access to every drop</li><li>Free shipping on all shop orders</li><li>Skip a month or cancel anytime</li></ul>
+      <button class="btn sun add-club" data-id="club">Start my club box</button>
+    </div>
+    <div class="box">
+      <div class="boxart" id="boxart"></div>
+      <div class="big">$34<small> / month</small></div>
+      <p>Ships the week of each drop. Value of the box is always more than the price.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <div class="about">
+      <h2>Small shop, serious squish</h2>
+      <p>M&amp;H Squishy Club is a small independent shop for people who know the difference between a good squishy and a great one. We go looking for the specialty and boutique pieces: perfect slow rise, soft skin that doesn't tear, careful paint and scents that actually smell like the thing.</p>
+      <p>Every month we put together one limited drop, small enough that each piece feels special. Join the club, set an alert, and come squish with us.</p>
+      <div class="vals">
+        <div><b>Test-squished</b><span>Every design is checked by hand before it's listed.</span></div>
+        <div><b>Small batches</b><span>Numbered runs, so your drop squishy stays rare.</span></div>
+        <div><b>Gift-ready</b><span>Packed in tissue with a little care card.</span></div>
+        <div><b>Made to last</b><span>Care tips in every order to keep them soft.</span></div>
+      </div>
+    </div>
+    <div id="faq">
+      <h2>Questions</h2>
+      <div style="margin-top:14px">
+        <details open><summary>When is the next drop?</summary><p>The first Friday of every month at 6pm Eastern. The countdown at the top of the page always shows the next one.</p></details>
+        <details><summary>Will a sold-out squishy come back?</summary><p>Usually not. A few fan favorites move into the permanent shop later, so join drop alerts and we'll tell you when one returns.</p></details>
+        <details><summary>How long does shipping take?</summary><p>Orders ship within 2 business days. Shipping is free on orders over $50 and always free for club members.</p></details>
+        <details><summary>How do I keep my squishy soft?</summary><p>Keep it out of direct sun, away from dust and pets, and squish gently. If it gets dusty, dab it with a little cornstarch or baby powder.</p></details>
+        <details><summary>Are squishies safe for little kids?</summary><p>Our squishies are recommended for ages 5 and up. Minis and charms contain small parts and aren't suitable for children under 3.</p></details>
+        <details><summary>Can I return an order?</summary><p>Unopened items can be returned within 30 days. If something arrives damaged, send us a photo and we'll make it right.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alerts" id="alerts">
+  <div class="wrap">
+    <div><h2>Never miss a drop</h2><p>One message when a new drop goes live and when a favorite restocks. That's it.</p></div>
+    <div>
+      <form class="sign" id="sign" novalidate>
+        <label for="alert-email" style="position:absolute;left:-9999px">Email address</label>
+        <input type="email" id="alert-email" placeholder="Email address" autocomplete="email" required>
+        <button class="btn" type="submit">Get alerts</button>
+      </form>
+      <p class="msg" id="sign-msg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><a class="logo" href="#top" style="color:var(--bg)">M&amp;H Squishy Club</a><p style="margin-top:10px;opacity:.85;max-width:26em">Boutique and specialty squishies, with a fresh limited drop every month.</p></div>
+    <div><h3>Shop</h3><ul><li><a href="#drop">December drop</a></li><li><a href="#shop">All squishies</a></li><li><a href="#club">Club box</a></li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="#faq">Shipping and returns</a></li><li><a href="#faq">Squishy care</a></li></ul></div>
+    <div><h3>Follow</h3><ul><li><a href="#alerts">Drop alerts</a></li><li><a href="#top">Instagram</a></li><li><a href="#top">TikTok</a></li></ul></div>
+  </div>
+  <div class="fine"><span>© <span id="yr">2026</span> M&amp;H Squishy Club</span><span>Sample storefront: products and checkout are not live yet.</span></div>
+</footer>
+
+<div id="cart-root">
+  <div class="veil" id="veil"></div>
+  <aside class="drawer" aria-label="Cart" id="drawer">
+    <div class="dh"><h2 style="font-size:28px">Your cart</h2><button class="x" id="close-cart" aria-label="Close cart">×</button></div>
+    <div class="ship" id="ship"></div>
+    <div class="lines" id="lines"></div>
+    <div class="df">
+      <div class="tot"><span>Subtotal</span><span id="sub">$0.00</span></div>
+      <button class="btn" id="checkout">Checkout</button>
+      <small id="co-msg">Taxes and shipping calculated at checkout.</small>
+    </div>
+  </aside>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toFixed(2);
+let uid=0;
+
+function shade(hex,amt){
+  const n=parseInt(hex.slice(1),16);
+  const f=v=>Math.max(0,Math.min(255,Math.round(amt<0?v*(1+amt):v+(255-v)*amt)));
+  return '#'+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('');
+}
+
+/* Draws one squishy character inside a 200x200 box */
+function squishy(p){
+  const id='g'+(uid++), c=p.c, d=shade(c,-.22), l=shade(c,.45), c2=p.c2||shade(c,-.35);
+  const fill=`url(#${id})`;
+  let body='', fy=118, extra='';
+  const k=p.k;
+  if(k==='bun'){body=`<path d="M28 160Q26 74 100 64Q174 74 172 160Q100 176 28 160Z" fill="${fill}"/><path d="M44 108Q64 70 100 66Q136 70 156 108Q100 96 44 108Z" fill="${c2}" opacity=".55"/>`;fy=128}
+  else if(k==='blob'){body=`<ellipse cx="100" cy="122" rx="74" ry="56" fill="${fill}"/>`+(p.stripe?`<path d="M44 92Q60 140 60 172M86 68Q96 120 92 178M124 68Q118 120 126 178M158 88Q146 140 144 172" stroke="${p.stripe}" stroke-width="9" fill="none" opacity=".75" stroke-linecap="round"/>`:'');fy=124}
+  else if(k==='toast'){body=`<path d="M40 166L40 98Q24 90 30 70Q40 38 100 38Q160 38 170 70Q176 90 160 98L160 166Q100 174 40 166Z" fill="${fill}" stroke="${c2}" stroke-width="9" stroke-linejoin="round"/>`;fy=116}
+  else if(k==='carton'){body=`<path d="M56 74L100 42L144 74Z" fill="${shade(c,-.1)}"/><rect x="88" y="26" width="24" height="20" rx="4" fill="${c2}"/><rect x="56" y="72" width="88" height="96" rx="12" fill="${fill}"/><rect x="56" y="128" width="88" height="22" fill="${c2}" opacity=".85"/>`;fy=104}
+  else if(k==='cat'||k==='bear'){
+    const ear=p.ear||c;
+    extra=k==='cat'?`<path d="M42 96L50 46L88 76Z" fill="${ear}"/><path d="M158 96L150 46L112 76Z" fill="${ear}"/><path d="M52 84L56 60L74 76Z" fill="#ffb3c9"/><path d="M148 84L144 60L126 76Z" fill="#ffb3c9"/>`
+      :`<circle cx="52" cy="76" r="22" fill="${ear}"/><circle cx="148" cy="76" r="22" fill="${ear}"/><circle cx="52" cy="76" r="10" fill="${p.ear?shade(ear,.25):'#ffb3c9'}"/><circle cx="148" cy="76" r="10" fill="${p.ear?shade(ear,.25):'#ffb3c9'}"/>`;
+    body=extra+`<ellipse cx="100" cy="124" rx="72" ry="56" fill="${fill}"/>`+(p.patch?`<ellipse cx="80" cy="120" rx="15" ry="18" fill="${p.patch}"/><ellipse cx="120" cy="120" rx="15" ry="18" fill="${p.patch}"/>`:'');fy=124}
+  else if(k==='peach'){body=`<path d="M100 66Q150 50 168 106Q176 166 100 172Q24 166 32 106Q50 50 100 66Z" fill="${fill}"/><path d="M100 70Q92 110 100 168" stroke="${d}" stroke-width="4" fill="none" opacity=".5"/><path d="M100 66Q118 30 150 38Q134 66 100 66Z" fill="#62c370"/>`;fy=122}
+  else if(k==='cloud'){body=`<path d="M46 168Q14 166 22 132Q20 100 54 102Q60 64 100 66Q140 60 150 100Q186 98 180 134Q186 168 152 168Z" fill="${fill}"/>`;fy=128}
+  else if(k==='roll'){body=`<circle cx="100" cy="116" r="66" fill="${fill}"/><path d="M100 116m-6 0a6 6 0 1 1 12 0a18 18 0 1 1 -36 0a30 30 0 1 1 60 0a42 42 0 1 1 -84 0a52 52 0 1 1 104 0" stroke="${c2}" stroke-width="7" fill="none" opacity=".6" stroke-linecap="round"/><path d="M58 84Q80 64 106 70Q90 82 104 92Q76 96 58 84Z" fill="#fff" opacity=".9"/>`;fy=128}
+  else if(k==='star'){body=`<path d="M100 34L122 82L174 88L136 122L146 172L100 148L54 172L64 122L26 88L78 82Z" fill="${fill}" stroke-linejoin="round" stroke="${fill}" stroke-width="12"/>`;fy=112}
+  const face=`<g fill="#3a1630"><ellipse cx="82" cy="${fy}" rx="6" ry="7.5"/><ellipse cx="118" cy="${fy}" rx="6" ry="7.5"/><circle cx="84" cy="${fy-3}" r="2" fill="#fff"/><circle cx="120" cy="${fy-3}" r="2" fill="#fff"/></g><path d="M92 ${fy+12}q4 5 8 0q4 5 8 0" stroke="#3a1630" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="${fy+12}" rx="10" ry="6" fill="#ff7aa8" opacity=".5"/><ellipse cx="134" cy="${fy+12}" rx="10" ry="6" fill="#ff7aa8" opacity=".5"/>`;
+  return `<defs><radialGradient id="${id}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></radialGradient></defs><ellipse cx="100" cy="178" rx="64" ry="10" fill="#3a1630" opacity=".12"/><g class="sq">${body}${face}<ellipse cx="72" cy="${k==='carton'?90:fy-34}" rx="16" ry="8" fill="#fff" opacity=".45" transform="rotate(-20 72 ${fy-34})"/></g>`;
+}
+
+const drop=[
+  {id:'d1',n:'Gingerbread Bun Bear',k:'bear',c:'#c98450',p:18,left:9,of:150,soft:5,rise:4,tag:'Gingerbread scent',bg:'#ffe9d6'},
+  {id:'d2',n:'Peppermint Mochi',k:'blob',c:'#fbf7f4',stripe:'#e84a5f',p:14,left:41,of:200,soft:5,rise:3,tag:'Peppermint scent',bg:'#ffe1e6'},
+  {id:'d3',n:'Cocoa Mallow Cat',k:'cat',c:'#9a674c',p:16,left:0,of:120,soft:4,rise:5,tag:'Hot cocoa scent',bg:'#f1e1d8'},
+  {id:'d4',n:'Snowball Bao',k:'bun',c:'#f6f8ff',c2:'#c9d6ff',p:15,left:27,of:180,soft:5,rise:4,tag:'Vanilla snow scent',bg:'#e3ecff'},
+  {id:'d5',n:'Jumbo Cinnamon Roll',k:'roll',c:'#eab878',c2:'#9b5a24',p:28,left:6,of:80,soft:4,rise:5,tag:'Jumbo, 6 inches',bg:'#fff0d6'},
+  {id:'d6',n:'Holly Toast',k:'toast',c:'#ffe3a8',c2:'#c98a3e',p:13,left:62,of:200,soft:4,rise:3,tag:'Butter cookie scent',bg:'#e5f6df'}
+];
+const shop=[
+  {id:'s1',n:'Strawberry Milk Carton',k:'carton',c:'#ffc6da',c2:'#ff5fa2',p:15,cat:'food',soft:4,rise:4,tag:'Strawberry scent',bg:'#ffe4ee'},
+  {id:'s2',n:'Peachy Bun',k:'peach',c:'#ffb48c',p:12,cat:'food',soft:5,rise:4,tag:'Peach scent',bg:'#fff0e4'},
+  {id:'s3',n:'Toast Cat',k:'cat',c:'#f3c98b',p:16,cat:'animal',soft:4,rise:5,tag:'Back by demand',bg:'#fff4dc',badge:'Restock'},
+  {id:'s4',n:'Cloud Dumpling',k:'cloud',c:'#e3f3ff',p:13,cat:'food',soft:5,rise:5,tag:'Unscented, extra soft',bg:'#e5f2fb'},
+  {id:'s5',n:'Mango Mochi',k:'blob',c:'#ffcc4d',p:10,cat:'food',soft:5,rise:3,tag:'Mango scent',bg:'#fff4cf'},
+  {id:'s6',n:'Panda Bao',k:'bear',c:'#ffffff',ear:'#3a3036',patch:'#3a3036',p:17,cat:'animal',soft:4,rise:4,tag:'Bamboo tea scent',bg:'#e6f6ec'},
+  {id:'s7',n:'Jumbo Melon Bun',k:'bun',c:'#c9ef92',c2:'#7fb04a',p:32,cat:'jumbo',soft:5,rise:5,tag:'Jumbo, 7 inches',bg:'#eaf8d9'},
+  {id:'s8',n:'Mini Star Charm',k:'star',c:'#ffd34d',p:8,cat:'mini',soft:3,rise:3,tag:'Keychain charm',bg:'#fff6d2'}
+];
+const club={id:'club',n:'Squishy Club box (monthly)',k:'peach',c:'#ff8fbc',p:34,bg:'#ffe4ee'};
+const all=Object.fromEntries([...drop,...shop,club].map(x=>[x.id,x]));
+const dots=n=>'●'.repeat(n)+'○'.repeat(5-n);
+
+function card(x,isDrop){
+  const out=isDrop&&x.left===0;
+  const badge=out?'<span class="badge out">Sold out</span>':isDrop&&x.left<=10?'<span class="badge">Almost gone</span>':x.badge?`<span class="badge">${x.badge}</span>`:'';
+  const stock=isDrop?`<div class="stock"><span>${out?'All '+x.of+' found homes':x.left+' of '+x.of+' left'}</span><div class="bar"><i style="width:${x.left/x.of*100}%"></i></div></div>`:'';
+  return `<article class="card">${badge}<div class="art" style="background:${x.bg}"><svg viewBox="0 0 200 200" role="img" aria-label="${x.n}">${squishy(x)}</svg></div><h3>${x.n}</h3><div class="meta"><span class="tag">${x.tag}</span><span class="price">${money(x.p)}</span></div><div class="rate"><span>Soft <span class="dots">${dots(x.soft)}</span></span><span>Slow rise <span class="dots">${dots(x.rise)}</span></span></div>${stock}<button class="add" data-id="${x.id}"${out?' disabled':''}>${out?'Sold out':'Add to cart'}</button></article>`;
+}
+$('#drop-grid').innerHTML=drop.map(x=>card(x,true)).join('');
+
+const cats=[['all','All'],['food','Food'],['animal','Animals'],['jumbo','Jumbo'],['mini','Mini']];
+let cat='all';
+function renderShop(){
+  $('#chips').innerHTML=cats.map(([v,t])=>`<button class="chip" data-cat="${v}" aria-pressed="${v===cat}">${t}</button>`).join('');
+  $('#shop-grid').innerHTML=shop.filter(x=>cat==='all'||x.cat===cat).map(x=>card(x,false)).join('');
+}
+renderShop();
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.cat;renderShop()}});
+
+/* hero scene: open drop box with characters spilling out */
+const place=(x,px,py,s)=>`<svg x="${px}" y="${py}" width="${s}" height="${s}" viewBox="0 0 200 200" overflow="visible">${squishy(x)}</svg>`;
+$('#scene').innerHTML=`
+<defs><linearGradient id="bx" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7fb5"/><stop offset="1" stop-color="#ff4f97"/></linearGradient>
+<linearGradient id="bxs" x1="0" x2="1"><stop offset="0" stop-color="#e83f86"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs>
+<circle cx="470" cy="120" r="80" fill="#ffd34d" opacity=".9"/>
+<g fill="#fff" opacity=".9"><circle cx="90" cy="70" r="6"/><circle cx="560" cy="250" r="5"/><circle cx="40" cy="220" r="4"/><circle cx="330" cy="40" r="5"/></g>
+<path d="M120 300L60 236L250 214L300 286Z" fill="#ffb3d1"/>
+<path d="M480 300L560 230L360 214L300 286Z" fill="#ffc7de"/>
+${place(drop[4],235,120,220)}
+${place(shop[2],115,150,200)}
+${place(drop[3],365,150,190)}
+${place(shop[0],185,50,165)}
+${place(drop[0],320,55,170)}
+<path d="M110 290L490 290L470 520L130 520Z" fill="url(#bx)"/>
+<path d="M110 290L490 290L486 332L114 332Z" fill="#e83f86" opacity=".5"/>
+<rect x="180" y="360" width="240" height="96" rx="20" fill="#fff"/>
+<text x="300" y="400" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="30" fill="#3a1630">DROP BOX</text>
+<text x="300" y="436" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="18" fill="#ff4f97">No. 12 · Winter Bakery</text>
+${place(shop[4],40,400,130)}
+${place(shop[7],470,420,110)}
+`;
+$('#logo-art').innerHTML=squishy({k:'bun',c:'#ff8fbc',c2:'#ff5fa2'});
+$('#how1').innerHTML=squishy({k:'cloud',c:'#bff0df'});
+$('#how2').innerHTML=squishy({k:'star',c:'#ffd34d'});
+$('#how3').innerHTML=squishy({k:'cat',c:'#ff8fbc'});
+$('#boxart').innerHTML=[shop[1],club,shop[5]].map(x=>`<div><svg viewBox="0 0 200 200" aria-hidden="true">${squishy(x)}</svg></div>`).join('');
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('.sq');
+  if(g){g.classList.remove('go');void g.getBoundingClientRect();g.classList.add('go')}
+});
+
+/* countdown: first Friday of the month, 6pm New York time */
+function nyOffsetMin(d){
+  const s=d.toLocaleString('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const [m,dd,y,h,mi]=s.match(/\d+/g).map(Number);
+  return (Date.UTC(y,m-1,dd,h,mi)-Math.floor(d.getTime()/60000)*60000)/60000;
+}
+function dropAt(y,m){
+  let day=1;while(new Date(Date.UTC(y,m,day)).getUTCDay()!==5)day++;
+  const guess=new Date(Date.UTC(y,m,day,23,0));
+  return new Date(Date.UTC(y,m,day,18,0)-nyOffsetMin(guess)*60000);
+}
+function nextDrop(now){
+  let y=now.getFullYear(),m=now.getMonth();
+  for(let i=0;i<3;i++){const t=dropAt(m+i>11?y+1:y,(m+i)%12);if(t>now)return t}
+}
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function tick(){
+  const now=new Date(),t=nextDrop(now);
+  let s=Math.max(0,Math.floor((t-now)/1000));
+  const pad=n=>String(n).padStart(2,'0');
+  $('#c-d').textContent=pad(Math.floor(s/86400));
+  $('#c-h').textContent=pad(Math.floor(s%86400/3600));
+  $('#c-m').textContent=pad(Math.floor(s%3600/60));
+  $('#c-s').textContent=pad(s%60);
+  const nm=t.toLocaleString('en-US',{timeZone:'America/New_York',month:'long'});
+  $('#next-label').textContent=`Next drop: ${nm} ${t.toLocaleString('en-US',{timeZone:'America/New_York',day:'numeric'})}, 6pm ET`;
+}
+tick();setInterval(tick,1000);
+$('#yr').textContent=new Date().getFullYear();
+
+/* cart */
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('mh-cart')||'{}')||{}}catch(e){cart={}}
+for(const k in cart)if(!all[k])delete cart[k];
+const save=()=>{try{localStorage.setItem('mh-cart',JSON.stringify(cart))}catch(e){}};
+const FREE=50;
+function renderCart(){
+  const ids=Object.keys(cart);
+  const count=ids.reduce((a,k)=>a+cart[k],0);
+  const sub=ids.reduce((a,k)=>a+cart[k]*all[k].p,0);
+  $('#cart-count').textContent=count;
+  $('#sub').textContent=money(sub);
+  const freeShip=sub>=FREE||cart.club;
+  $('#ship').innerHTML=freeShip?'<span>You get free shipping</span><div class="bar"><i style="width:100%"></i></div>':`<span>${money(FREE-sub)} away from free shipping</span><div class="bar"><i style="width:${sub/FREE*100}%"></i></div>`;
+  $('#lines').innerHTML=ids.length?ids.map(k=>{const x=all[k];return `<div class="line"><div class="th" style="background:${x.bg}"><svg viewBox="0 0 200 200" aria-hidden="true">${squishy(x)}</svg></div><div><b>${x.n}</b><span class="tag">${money(x.p)}</span></div><div class="qty"><button data-q="-1" data-id="${k}" aria-label="Remove one ${x.n}">−</button><span>${cart[k]}</span><button data-q="1" data-id="${k}" aria-label="Add one ${x.n}">+</button></div></div>`}).join(''):'<p class="empty">Your cart is empty.<br>The December drop is a good place to start.</p>';
+  $('#checkout').disabled=!ids.length;
+}
+function add(id,n){
+  const lim=drop.find(x=>x.id===id);
+  const q=(cart[id]||0)+n;
+  if(q<=0)delete cart[id];else cart[id]=lim?Math.min(q,lim.left):(id==='club'?1:q);
+  save();renderCart();
+}
+const openCart=()=>{document.body.classList.add('open');$('#close-cart').focus()};
+const closeCart=()=>{document.body.classList.remove('open');$('#open-cart').focus()};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.add,.add-club');
+  if(a&&!a.disabled){add(a.dataset.id,1);const t=a.textContent;a.textContent='Added!';setTimeout(()=>a.textContent=t,900);if(a.dataset.id==='club')openCart()}
+  const q=e.target.closest('[data-q]');
+  if(q)add(q.dataset.id,+q.dataset.q);
+});
+$('#open-cart').addEventListener('click',openCart);
+$('#close-cart').addEventListener('click',closeCart);
+$('#veil').addEventListener('click',closeCart);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))closeCart()});
+$('#checkout').addEventListener('click',()=>{$('#co-msg').textContent='Checkout isn\'t connected yet. This is where Shopify or Stripe checkout will open.'});
+renderCart();
+
+$('#sign').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('#alert-email').value.trim();
+  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  $('#sign-msg').textContent=ok?'You\'re on the list (sample site: sign-ups aren\'t saved yet).':'Please enter a valid email address.';
+  if(ok)$('#alert-email').value='';
+});
+}
+</script>
+</body>
+</html>
