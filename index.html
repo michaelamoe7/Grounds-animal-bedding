@@ -27,9 +27,9 @@
       <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav">
         <a href="#why">Why Grounds</a>
+        <a href="#compare">Compare</a>
         <a href="#how">How to Use</a>
         <a href="#amount">How Much</a>
-        <a href="#compare">Compare</a>
         <a href="#story">Our Story</a>
         <a href="#where">Where to Buy</a>
         <a href="#contact" class="btn btn-small">Contact Us</a>
@@ -97,6 +97,54 @@
       <img src="images/hen-outdoors.jpg" alt="A hen in a sunny chicken run next to a bag of Grounds" width="800" height="1200" loading="lazy">
     </section>
 
+    <!-- COMPARE -->
+    <section id="compare" class="section">
+      <div class="wrap">
+        <p class="eyebrow center">Ditch the Deep Litter</p>
+        <h2 class="center">Deep litter is the old way.<br><span class="accent">There's a better one.</span></h2>
+        <p class="center narrow compare-intro">Deep litter means piling shavings or straw on the coop floor and letting it rot in place for months. It was the go-to for generations. Grounds does the job without the smell, the dust or the dig-out.</p>
+        <!-- EDIT: comparison rows -->
+        <div class="vs" role="table" aria-label="Deep litter compared with Grounds">
+          <div class="vs-row vs-heads" role="row">
+            <div class="vs-old vs-head" role="columnheader"><small>The old way</small><s>Deep litter</s></div>
+            <div class="vs-topic" aria-hidden="true"><span class="vs-badge">VS</span></div>
+            <div class="vs-new vs-head" role="columnheader"><small>The better way</small>Grounds</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="vs-old" role="cell">Ammonia builds up whenever it gets wet or isn't turned often enough.</div>
+            <div class="vs-topic" role="rowheader"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20h20v10a10 10 0 0 1-20 0z"/><path d="M34 23h3a4 4 0 0 1 0 8h-3"/><path d="M19 8c-2 3 2 5 0 8M25 8c-2 3 2 5 0 8M31 8c-2 3 2 5 0 8"/></svg>Smell</div>
+            <div class="vs-new" role="cell">Smells like a coffee shop.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="vs-old" role="cell">Dry shavings and straw break down into fine dust your flock breathes all day.</div>
+            <div class="vs-topic" role="rowheader"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30c6-6 10 6 16 0s10 6 16 0"/><path d="M8 20c6-6 10 6 16 0s10 6 16 0"/><path d="M10 40 38 8"/></svg>Dust</div>
+            <div class="vs-new" role="cell">Low dust, from the first scoop to the last.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="vs-old" role="cell">Constant stirring, turning and adding layers to keep it from going bad.</div>
+            <div class="vs-topic" role="rowheader"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6v18"/><path d="M20 24h20l-3 16H23z"/><path d="M27 30v6M33 30v6"/><circle cx="11" cy="38" r="3"/></svg>Day to day</div>
+            <div class="vs-new" role="cell">Scoop out the clumps, like cat litter. That's it.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="vs-old" role="cell">Months of packed, heavy litter to dig out. The worst job in the coop.</div>
+            <div class="vs-topic" role="rowheader"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24"/><path d="M18 30h12l-1 9a5 5 0 0 1-10 0z"/><path d="M19 6h10"/></svg>Clean-out</div>
+            <div class="vs-new" role="cell">No big dig-out. Scoop as you go and top off as needed.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="vs-old" role="cell">Takes weeks to build up, and goes wrong if moisture or airflow is off.</div>
+            <div class="vs-topic" role="rowheader"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16"/><path d="M24 17v9l6 4"/><path d="M20 6h8"/></svg>Getting started</div>
+            <div class="vs-new" role="cell">Works from the very first bag.</div>
+          </div>
+          <div class="vs-row" role="row">
+            <div class="vs-old" role="cell">Cut from trees or baled from fields.</div>
+            <div class="vs-topic" role="rowheader"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V22"/><path d="M24 26c-10 0-14-6-14-14 9 0 14 5 14 14z"/><path d="M24 22c0-8 5-13 14-13 0 8-5 13-14 13z"/><path d="M12 42h24"/></svg>Made from</div>
+            <div class="vs-new" role="cell">Used coffee grounds rescued from the landfill.</div>
+          </div>
+        </div>
+        <p class="center vs-cta"><a href="#where" class="btn">Make the switch: find a store</a></p>
+      </div>
+    </section>
+
     <!-- HOW TO USE -->
     <section id="how" class="section section-kraft">
       <div class="wrap split">
@@ -131,97 +179,35 @@
     <!-- HOW MUCH -->
     <section id="amount" class="section">
       <div class="wrap">
-        <p class="eyebrow center">How Much Do I Need?</p>
-        <h2 class="center">Bags by coverage area</h2>
-        <p class="center narrow">One 35 lb bag covers about <strong>24 sq ft at ½ inch</strong> deep, or about <strong>12 sq ft at 1 inch</strong>. We recommend ½ to 1 inch on the coop floor or nesting shelves.</p>
-
-        <div class="calc-grid">
-          <form class="calc" id="bag-calc" onsubmit="return false">
-            <h3>Bag calculator</h3>
-            <p class="small">Measure the floor or shelf you're covering.</p>
-            <div class="calc-row">
-              <label>Length (ft) <input type="number" id="calc-l" min="0" step="0.5" inputmode="decimal" value="6"></label>
-              <label>Width (ft) <input type="number" id="calc-w" min="0" step="0.5" inputmode="decimal" value="8"></label>
-            </div>
-            <fieldset class="calc-depth">
-              <legend>Depth</legend>
-              <label><input type="radio" name="depth" value="24" checked> ½ inch</label>
-              <label><input type="radio" name="depth" value="12"> 1 inch</label>
-            </fieldset>
-            <output class="calc-result" id="calc-result" aria-live="polite"></output>
-          </form>
-
-          <div class="coverage">
-            <table class="coverage-table">
-              <thead><tr><th scope="col">Area to cover</th><th scope="col">½ inch</th><th scope="col">1 inch</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">12 sq ft <span>e.g. 3 × 4 ft</span></th><td>1 bag</td><td>1 bag</td></tr>
-                <tr><th scope="row">24 sq ft <span>e.g. 4 × 6 ft</span></th><td>1 bag</td><td>2 bags</td></tr>
-                <tr><th scope="row">48 sq ft <span>e.g. 6 × 8 ft</span></th><td>2 bags</td><td>4 bags</td></tr>
-                <tr><th scope="row">96 sq ft <span>e.g. 8 × 12 ft</span></th><td>4 bags</td><td>8 bags</td></tr>
-              </tbody>
-            </table>
-            <p class="coverage-note"><strong>Nesting shelves:</strong> a typical shelf (2–3 ft × 6–8 ft) takes about 1 bag at ½ inch, or 1–2 bags at 1 inch.</p>
+        <p class="eyebrow center">Coverage</p>
+        <h2 class="center">How many bags do I need?</h2>
+        <p class="center narrow">Spread Grounds <strong>½ to 1 inch deep</strong> on the coop floor or nesting shelves. One 35 lb bag covers about 24 sq ft at ½ inch, or 12 sq ft at 1 inch.</p>
+        <!-- EDIT: coverage examples -->
+        <div class="bags">
+          <div class="bags-legend" aria-hidden="true">
+            <span><i class="bag"></i> at ½ in deep</span>
+            <span><i class="bag bag-add"></i> add for 1 in deep</span>
+          </div>
+          <div class="bags-row">
+            <div class="bags-shape"><i style="width:24px;height:36px"></i></div>
+            <div class="bags-area"><strong>24 <small>sq ft</small></strong><span>e.g. 4 × 6 ft coop</span></div>
+            <div class="bags-icons" aria-hidden="true"><i class="bag"></i><i class="bag bag-add"></i></div>
+            <div class="bags-count"><strong>1–2</strong><span>bags</span></div>
+          </div>
+          <div class="bags-row">
+            <div class="bags-shape"><i style="width:36px;height:48px"></i></div>
+            <div class="bags-area"><strong>48 <small>sq ft</small></strong><span>e.g. 6 × 8 ft coop</span></div>
+            <div class="bags-icons" aria-hidden="true"><i class="bag"></i><i class="bag"></i><i class="bag bag-add"></i><i class="bag bag-add"></i></div>
+            <div class="bags-count"><strong>2–4</strong><span>bags</span></div>
+          </div>
+          <div class="bags-row">
+            <div class="bags-shape"><i style="width:48px;height:72px"></i></div>
+            <div class="bags-area"><strong>96 <small>sq ft</small></strong><span>e.g. 8 × 12 ft coop</span></div>
+            <div class="bags-icons" aria-hidden="true"><i class="bag"></i><i class="bag"></i><i class="bag"></i><i class="bag"></i><i class="bag bag-add"></i><i class="bag bag-add"></i><i class="bag bag-add"></i><i class="bag bag-add"></i></div>
+            <div class="bags-count"><strong>4–8</strong><span>bags</span></div>
           </div>
         </div>
-
         <p class="center calc-cta"><a href="#where" class="btn">Find a Store</a></p>
-      </div>
-    </section>
-
-    <!-- COMPARE -->
-    <section id="compare" class="section section-kraft">
-      <div class="wrap">
-        <p class="eyebrow center">Compare</p>
-        <h2 class="center">Grounds vs. the deep litter method</h2>
-        <p class="center narrow compare-intro">Deep litter means piling pine shavings or straw on the coop floor and letting it break down in place for months. Lots of chicken keepers swear by it, but it takes work to get right. Here's how it compares.</p>
-        <!-- EDIT: comparison rows -->
-        <table class="compare">
-          <thead>
-            <tr>
-              <td></td>
-              <th scope="col">Deep litter<span>Shavings or straw</span></th>
-              <th scope="col" class="is-grounds">Grounds<span>Recycled coffee grounds</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Smell</th>
-              <td>Earthy when it's balanced. Turns to ammonia if it gets too wet or isn't turned.</td>
-              <td class="is-grounds">Smells like a coffee shop.</td>
-            </tr>
-            <tr>
-              <th scope="row">Dust</th>
-              <td>Shavings and straw get dusty as they dry out and break down.</td>
-              <td class="is-grounds">Low dust, from the first scoop to the last.</td>
-            </tr>
-            <tr>
-              <th scope="row">Day to day</th>
-              <td>Stir it, turn it and add fresh layers to keep it working.</td>
-              <td class="is-grounds">Scoop out the clumps, like cat litter.</td>
-            </tr>
-            <tr>
-              <th scope="row">Clean-out</th>
-              <td>A full dig-out of the whole coop, usually once or twice a year.</td>
-              <td class="is-grounds">No big dig-out. Scoop as you go and top off as needed.</td>
-            </tr>
-            <tr>
-              <th scope="row">Getting started</th>
-              <td>Takes weeks to build up, plus the right mix of moisture and airflow.</td>
-              <td class="is-grounds">Works from the first bag.</td>
-            </tr>
-            <tr>
-              <th scope="row">When it's done</th>
-              <td>Goes on the compost pile or garden.</td>
-              <td class="is-grounds">Goes on the compost pile or garden, too.</td>
-            </tr>
-            <tr>
-              <th scope="row">Where it comes from</th>
-              <td>Wood or straw.</td>
-              <td class="is-grounds">Used coffee grounds that would have gone to a landfill.</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </section>
 
@@ -397,20 +383,6 @@
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Bag calculator: 1 bag ≈ 24 sq ft at ½ in, 12 sq ft at 1 in
-    const calc = document.getElementById('bag-calc');
-    const out = document.getElementById('calc-result');
-    function updateCalc() {
-      const l = parseFloat(document.getElementById('calc-l').value);
-      const w = parseFloat(document.getElementById('calc-w').value);
-      const cover = parseFloat(calc.querySelector('input[name=depth]:checked').value);
-      if (!(l > 0) || !(w > 0)) { out.innerHTML = 'Enter a length and width to see how many bags you need.'; return; }
-      const area = Math.round(l * w * 10) / 10;
-      const bags = Math.max(1, Math.ceil(area / cover));
-      out.innerHTML = '<strong>' + bags + (bags === 1 ? ' bag' : ' bags') + '</strong><span>for ' + area + ' sq ft at ' + (cover === 24 ? '½ inch' : '1 inch') + ' deep</span>';
-    }
-    calc.addEventListener('input', updateCalc);
-    updateCalc();
   </script>
 </body>
 </html>

@@ -32,6 +32,11 @@
     }
   });
 
+  // Retailers without a page per store: link to their store locator instead.
+  var LOCATORS = {
+    'Atwoods': 'https://www.atwoods.com/store-locator/',
+    'Family Farm & Home': 'https://www.familyfarmandhome.com/locations/'
+  };
   function esc(t) { return String(t || '').replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
   function address(s) { return [s.s, [s.c, s.st].filter(Boolean).join(', ') + (s.z ? ' ' + s.z : '')].filter(Boolean).join('<br>'); }
   function directions(s) {
@@ -39,9 +44,11 @@
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   }
   function popup(s) {
-    return '<strong>' + esc(s.r) + '</strong><br>' + esc(address(s)).replace(/&lt;br&gt;/g, '<br>') +
+    var link = s.u || LOCATORS[s.r];
+    return (link ? '<a class="popup-name" href="' + esc(link) + '" target="_blank" rel="noopener"><strong>' + esc(s.r) + '</strong></a>' : '<strong>' + esc(s.r) + '</strong>') + '<br>' + esc(address(s)).replace(/&lt;br&gt;/g, '<br>') +
       '<div class="popup-links"><a href="' + directions(s) + '" target="_blank" rel="noopener">Directions</a>' +
-      (s.u ? ' &middot; <a href="' + esc(s.u) + '" target="_blank" rel="noopener">Store page</a>' : '') + '</div>';
+      (s.u ? ' &middot; <a href="' + esc(s.u) + '" target="_blank" rel="noopener">Store page</a>'
+           : LOCATORS[s.r] ? ' &middot; <a href="' + LOCATORS[s.r] + '" target="_blank" rel="noopener">Store hours &amp; info</a>' : '') + '</div>';
   }
 
   stores.forEach(function (s) {
