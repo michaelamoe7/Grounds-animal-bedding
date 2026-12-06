@@ -93,6 +93,7 @@ p { margin: 0 0 1em; }
 .brand img { height: 42px; width: auto; }
 .site-nav { display: flex; align-items: center; gap: 28px; }
 .site-nav a:not(.btn) {
+  white-space: nowrap;
   font-family: var(--head); text-transform: uppercase; letter-spacing: .08em;
   font-size: .95rem; color: var(--charcoal); text-decoration: none;
 }
@@ -179,6 +180,48 @@ p { margin: 0 0 1em; }
   transform: rotate(-45deg);
 }
 
+/* How much: calculator + coverage chart */
+.calc-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; margin-top: 48px; align-items: stretch; }
+.calc {
+  background: #fff; border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow);
+  display: grid; gap: 16px; align-content: start;
+}
+.calc h3 { margin: 0; }
+.calc .small { margin: -8px 0 0; }
+.calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.calc label { display: grid; gap: 6px; font-weight: 600; font-size: 1rem; color: var(--charcoal); }
+.calc input[type=number] {
+  font: inherit; font-weight: 400; color: var(--text); width: 100%;
+  padding: .7em .85em; border: 1.5px solid #d9cfbf; border-radius: 10px; background: var(--cream);
+}
+.calc input[type=number]:focus { outline: none; border-color: var(--lime-dark); box-shadow: 0 0 0 3px rgba(188, 216, 111, .4); }
+.calc-depth { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.calc-depth legend { font-weight: 600; font-size: 1rem; color: var(--charcoal); margin-bottom: 6px; padding: 0; }
+.calc-depth label {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 600;
+  padding: .5em 1em; border: 1.5px solid #d9cfbf; border-radius: 999px; background: var(--cream); cursor: pointer;
+}
+.calc-depth label:has(input:checked) { border-color: var(--lime-dark); background: rgba(188, 216, 111, .3); }
+.calc-depth input { accent-color: var(--coffee); }
+.calc-result {
+  display: block; background: var(--coffee-dark); color: #efe6d6; border-radius: 12px;
+  padding: 18px 20px; text-align: center; font-size: 1rem;
+}
+.calc-result strong { display: block; font-family: var(--head); font-size: 2.4rem; line-height: 1.1; color: var(--lime); letter-spacing: .02em; }
+.calc-result span { display: block; }
+
+.coverage { background: var(--kraft-light); border: 2px solid var(--kraft); border-radius: var(--radius); padding: 28px; }
+.coverage-table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+.coverage-table th, .coverage-table td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #e2d4bb; }
+.coverage-table thead th { font-family: var(--head); text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; color: var(--lime-dark); font-weight: 600; }
+.coverage-table tbody th { font-weight: 700; color: var(--coffee-dark); }
+.coverage-table tbody th span { display: block; font-weight: 400; font-size: .9rem; color: var(--muted); }
+.coverage-table td { font-weight: 600; white-space: nowrap; }
+.coverage-note { margin: 18px 0 0; font-size: 1rem; color: var(--text); }
+.calc-cta { margin: 40px 0 0; }
+@media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .calc, .coverage { padding: 22px; } .coverage-table th, .coverage-table td { padding: 10px 6px; } }
+
 /* Stores */
 .stores {
   list-style: none; padding: 0; margin: 40px auto 32px;
@@ -248,15 +291,8 @@ p { margin: 0 0 1em; }
 .site-footer .small { color: #b5ae9f; margin: 0; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  .hero-inner, .split, .contact { grid-template-columns: 1fr; gap: 40px; }
-  .hero-image { max-width: 460px; }
-  .benefits, .reviews { grid-template-columns: 1fr; }
-  .split-reverse .split-image { order: -1; }
-  #how .split-image img, #story .split-image img { max-height: 440px; }
-  .gallery { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 760px) {
+/* Six menu links need about 1100px; below that use the Menu button. */
+@media (max-width: 1100px) {
   .menu-toggle { display: block; }
   .site-nav {
     display: none; position: absolute; top: 72px; left: 0; right: 0;
@@ -266,6 +302,16 @@ p { margin: 0 0 1em; }
   .site-nav.open { display: flex; }
   .site-nav a:not(.btn) { padding: 14px 0; width: 100%; border-bottom: 1px solid rgba(66, 63, 54, .08); }
   .site-nav .btn { margin-top: 14px; }
+}
+@media (max-width: 900px) {
+  .hero-inner, .split, .contact { grid-template-columns: 1fr; gap: 40px; }
+  .hero-image { max-width: 460px; }
+  .benefits, .reviews { grid-template-columns: 1fr; }
+  .split-reverse .split-image { order: -1; }
+  #how .split-image img, #story .split-image img { max-height: 440px; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
   .form-row { grid-template-columns: 1fr; }
   .contact-form { padding: 24px; }
   .badge { left: 12px; }

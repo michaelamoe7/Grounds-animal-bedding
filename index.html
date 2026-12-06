@@ -28,6 +28,7 @@
       <nav id="site-nav" class="site-nav">
         <a href="#why">Why Grounds</a>
         <a href="#how">How to Use</a>
+        <a href="#amount">How Much</a>
         <a href="#compare">Compare</a>
         <a href="#story">Our Story</a>
         <a href="#where">Where to Buy</a>
@@ -108,7 +109,7 @@
           <ol class="steps">
             <li>
               <h3>Spread it</h3>
-              <p>Pour Grounds across the coop floor and under the roosting bars, where your flock makes the biggest mess.</p>
+              <p>Pour Grounds ½ to 1 inch deep across the coop floor, nesting shelves and under the roosting bars, where your flock makes the biggest mess. <a href="#amount">See how many bags you need &rarr;</a></p>
             </li>
             <li>
               <h3>Scoop it</h3>
@@ -127,8 +128,49 @@
       </div>
     </section>
 
+    <!-- HOW MUCH -->
+    <section id="amount" class="section">
+      <div class="wrap">
+        <p class="eyebrow center">How Much Do I Need?</p>
+        <h2 class="center">Bags by coverage area</h2>
+        <p class="center narrow">One 35 lb bag covers about <strong>24 sq ft at ½ inch</strong> deep, or about <strong>12 sq ft at 1 inch</strong>. We recommend ½ to 1 inch on the coop floor or nesting shelves.</p>
+
+        <div class="calc-grid">
+          <form class="calc" id="bag-calc" onsubmit="return false">
+            <h3>Bag calculator</h3>
+            <p class="small">Measure the floor or shelf you're covering.</p>
+            <div class="calc-row">
+              <label>Length (ft) <input type="number" id="calc-l" min="0" step="0.5" inputmode="decimal" value="6"></label>
+              <label>Width (ft) <input type="number" id="calc-w" min="0" step="0.5" inputmode="decimal" value="8"></label>
+            </div>
+            <fieldset class="calc-depth">
+              <legend>Depth</legend>
+              <label><input type="radio" name="depth" value="24" checked> ½ inch</label>
+              <label><input type="radio" name="depth" value="12"> 1 inch</label>
+            </fieldset>
+            <output class="calc-result" id="calc-result" aria-live="polite"></output>
+          </form>
+
+          <div class="coverage">
+            <table class="coverage-table">
+              <thead><tr><th scope="col">Area to cover</th><th scope="col">½ inch</th><th scope="col">1 inch</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">12 sq ft <span>e.g. 3 × 4 ft</span></th><td>1 bag</td><td>1 bag</td></tr>
+                <tr><th scope="row">24 sq ft <span>e.g. 4 × 6 ft</span></th><td>1 bag</td><td>2 bags</td></tr>
+                <tr><th scope="row">48 sq ft <span>e.g. 6 × 8 ft</span></th><td>2 bags</td><td>4 bags</td></tr>
+                <tr><th scope="row">96 sq ft <span>e.g. 8 × 12 ft</span></th><td>4 bags</td><td>8 bags</td></tr>
+              </tbody>
+            </table>
+            <p class="coverage-note"><strong>Nesting shelves:</strong> a typical shelf (2–3 ft × 6–8 ft) takes about 1 bag at ½ inch, or 1–2 bags at 1 inch.</p>
+          </div>
+        </div>
+
+        <p class="center calc-cta"><a href="#where" class="btn">Find a Store</a></p>
+      </div>
+    </section>
+
     <!-- COMPARE -->
-    <section id="compare" class="section">
+    <section id="compare" class="section section-kraft">
       <div class="wrap">
         <p class="eyebrow center">Compare</p>
         <h2 class="center">Grounds vs. the deep litter method</h2>
@@ -354,6 +396,21 @@
       toggle.setAttribute('aria-expanded', 'false');
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Bag calculator: 1 bag ≈ 24 sq ft at ½ in, 12 sq ft at 1 in
+    const calc = document.getElementById('bag-calc');
+    const out = document.getElementById('calc-result');
+    function updateCalc() {
+      const l = parseFloat(document.getElementById('calc-l').value);
+      const w = parseFloat(document.getElementById('calc-w').value);
+      const cover = parseFloat(calc.querySelector('input[name=depth]:checked').value);
+      if (!(l > 0) || !(w > 0)) { out.innerHTML = 'Enter a length and width to see how many bags you need.'; return; }
+      const area = Math.round(l * w * 10) / 10;
+      const bags = Math.max(1, Math.ceil(area / cover));
+      out.innerHTML = '<strong>' + bags + (bags === 1 ? ' bag' : ' bags') + '</strong><span>for ' + area + ' sq ft at ' + (cover === 24 ? '½ inch' : '1 inch') + ' deep</span>';
+    }
+    calc.addEventListener('input', updateCalc);
+    updateCalc();
   </script>
 </body>
 </html>
