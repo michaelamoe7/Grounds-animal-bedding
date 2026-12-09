@@ -14,6 +14,14 @@
     el.parentNode.appendChild(hint);
     hint.addEventListener('click', function () { map.dragging.enable(); hint.remove(); });
   }
+  // Built-in outline map under the tiles, so land and state lines still show
+  // wherever outside map images can't load (and while tiles are loading).
+  if (window.GROUNDS_BASEMAP) {
+    map.createPane('basemap').style.zIndex = 150;
+    var land = { pane: 'basemap', interactive: false };
+    L.geoJSON(GROUNDS_BASEMAP.neighbors, Object.assign({ style: { color: '#c9bba3', weight: 1, fillColor: '#efe8dc', fillOpacity: 1 } }, land)).addTo(map);
+    L.geoJSON(GROUNDS_BASEMAP.states, Object.assign({ style: { color: '#b3a58c', weight: 1, fillColor: '#f8f3ea', fillOpacity: 1 } }, land)).addTo(map);
+  }
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

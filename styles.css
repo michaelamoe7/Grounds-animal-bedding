@@ -286,7 +286,7 @@ p { margin: 0 0 1em; }
 }
 .finder-count { margin: 0 0 0 auto; color: var(--muted); font-size: .95rem; }
 .finder-body { position: relative; }
-#store-map { height: 520px; background: #e9e4da; }
+#store-map { height: 520px; background: #cfe0e2; }
 .nearest {
   position: absolute; top: 12px; right: 12px; z-index: 500; width: 260px; max-width: calc(100% - 24px);
   margin: 0; padding: 8px; list-style: none; background: #fff; border-radius: 12px; box-shadow: var(--shadow);
@@ -444,4 +444,10 @@ p { margin: 0 0 1em; }
   .store span { font-size: .85rem; }
   .contact { gap: 28px; }
   .footer-inner { align-items: flex-start; }
+}
+
+.hero-note { margin: 18px 0 0; font-size: .95rem; color: var(--muted); }
+.swipe-hint { display: none; }
+@media (max-width: 760px) {
+  .swipe-hint { display: block; text-align: right; margin: 18px 0 -16px; font-family: var(--head); text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; color: var(--lime-dark); }
 }
