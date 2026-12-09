@@ -128,6 +128,7 @@ p { margin: 0 0 1em; }
 /* Sections */
 .section { padding: clamp(64px, 9vw, 112px) 0; }
 .section-kraft { background: var(--kraft); }
+.section-light { background: var(--kraft-light); }
 .section-dark { background: var(--coffee-dark); color: #efe6d6; }
 .section-dark h2 { color: #fff; }
 
