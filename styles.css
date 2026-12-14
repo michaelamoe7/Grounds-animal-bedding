@@ -508,3 +508,29 @@ p { margin: 0 0 1em; }
   .loop svg { width: 32px; height: 32px; }
   .loop strong { font-size: 1.05rem; }
 }
+
+/* ---------- How Grounds stacks up ---------- */
+.st-scroll { overflow-x: auto; margin-top: 40px; -webkit-overflow-scrolling: touch; }
+.st { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0; font-size: 1.02rem; }
+.st th, .st td { padding: 15px 10px; text-align: center; border-bottom: 1px solid #ddd0b8; }
+.st tbody th { text-align: left; font-weight: 700; width: 30%; }
+.st thead th { font-family: var(--head); font-weight: 500; font-size: 1.05rem; vertical-align: bottom; letter-spacing: .02em; }
+.st .st-g { background: var(--coffee); color: #fff; border-bottom-color: rgba(255,255,255,.12); }
+.st thead .st-g { border-radius: 16px 16px 0 0; padding-top: 22px; font-size: 1.35rem; font-weight: 600; }
+.st tbody tr:last-child .st-g { border-radius: 0 0 16px 16px; }
+.st tbody tr:last-child th, .st tbody tr:last-child td:not(.st-g) { border-bottom: 0; }
+.st .mk { width: 26px; height: 26px; vertical-align: middle; }
+.st .nw { white-space: nowrap; }
+.st-key { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: .95rem; color: var(--muted); }
+.st-key li { display: inline-flex; align-items: center; gap: 8px; }
+.st-key .mk { width: 20px; height: 20px; }
+@media (max-width: 760px) {
+  .st { min-width: 0; font-size: .9rem; table-layout: fixed; }
+  .st th, .st td { padding: 12px 3px; }
+  .st tbody th { width: 33%; padding-left: 0; line-height: 1.25; font-size: .86rem; }
+  .st thead th { font-size: .78rem; line-height: 1.15; letter-spacing: 0; }
+  .st thead .st-g { font-size: .95rem; padding-top: 14px; border-radius: 12px 12px 0 0; }
+  .st tbody tr:last-child .st-g { border-radius: 0 0 12px 12px; }
+  .st .mk { width: 22px; height: 22px; }
+  .st-scroll { margin-top: 28px; }
+}
