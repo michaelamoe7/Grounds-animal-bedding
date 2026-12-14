@@ -519,3 +519,6 @@ p { margin: 0 0 1em; }
   .st .mk { width: 22px; height: 22px; }
   .st-scroll { margin-top: 28px; }
 }
+
+#story .story-text a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+#story .story-text a:hover { color: #fff; }
